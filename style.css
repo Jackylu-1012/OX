@@ -1,0 +1,168 @@
+:root {
+    --glow-blue: #00abff;
+    --glow-red: #ff006a;
+    --glow-white: #f0f0f0;
+    --space-bg: #0d0a1a;
+    --border-color: rgba(0, 171, 255, 0.3);
+    --font-family: 'Orbitron', sans-serif;
+}
+
+@keyframes subtle-stars {
+    0% { background-position: 0 0; }
+    100% { background-position: 1000px 1000px; }
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--space-bg);
+    background-image: 
+        radial-gradient(ellipse at top, rgba(20, 15, 40, 0.8), transparent),
+        radial-gradient(ellipse at bottom, rgba(15, 10, 30, 0.8), transparent),
+        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><circle cx="10" cy="10" r="0.5" fill="white"/><circle cx="30" cy="70" r="0.5" fill="white"/><circle cx="80" cy="30" r="0.5" fill="white"/></svg>');
+    animation: subtle-stars 60s linear infinite;
+    color: var(--glow-white);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.game-container {
+    text-align: center;
+    width: 100%;
+    max-width: 500px;
+}
+
+.game-title {
+    font-weight: 700;
+    font-size: clamp(2.5rem, 10vw, 4rem);
+    color: var(--glow-white);
+    text-shadow: 0 0 10px var(--glow-blue), 0 0 20px var(--glow-blue);
+    margin-bottom: 1rem;
+}
+
+.game-board {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+    width: 90vw;
+    height: 90vw;
+    max-width: 450px;
+    max-height: 450px;
+    margin: 20px auto;
+    border: 2px solid var(--glow-blue);
+    box-shadow: 0 0 15px var(--glow-blue), inset 0 0 15px var(--glow-blue);
+    border-radius: 10px;
+}
+
+.cell {
+    width: 100%;
+    height: 100%;
+    border: 1px solid var(--border-color);
+    font-size: clamp(2rem, 15vw, 4.5rem);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.cell:hover {
+    background-color: rgba(0, 171, 255, 0.1);
+}
+
+.cell:nth-child(-n+4) { border-top: none; }
+.cell:nth-child(4n+1) { border-left: none; }
+.cell:nth-child(4n) { border-right: none; }
+.cell:nth-child(n+13) { border-bottom: none; }
+
+.cell.X {
+    color: var(--glow-blue);
+    text-shadow: 0 0 5px var(--glow-blue), 0 0 15px var(--glow-blue);
+}
+
+.cell.O {
+    color: var(--glow-red);
+    text-shadow: 0 0 5px var(--glow-red), 0 0 15px var(--glow-red);
+}
+
+.game-info {
+    margin-top: 1rem;
+    font-size: clamp(1rem, 4vw, 1.2rem);
+    letter-spacing: 2px;
+    color: var(--glow-white);
+    text-shadow: 0 0 5px var(--glow-blue);
+}
+
+/* Modal Styles */
+.modal-content {
+    background-color: rgba(13, 10, 26, 0.9);
+    border: 1px solid var(--glow-blue);
+    box-shadow: 0 0 20px var(--glow-blue);
+    backdrop-filter: blur(5px);
+}
+
+.modal-header, .modal-footer {
+    border-color: var(--border-color) !important;
+}
+
+.modal-title {
+    color: var(--glow-blue);
+    text-shadow: 0 0 10px var(--glow-blue);
+}
+
+/* Button Styles */
+.btn-primary, .btn-outline-primary, .btn-outline-secondary {
+    font-family: var(--font-family);
+    border-radius: 5px;
+    transition: all 0.3s ease;
+    letter-spacing: 1px;
+}
+
+.btn-primary {
+    background-color: var(--glow-blue);
+    border-color: var(--glow-blue);
+    color: var(--space-bg);
+    box-shadow: 0 0 10px var(--glow-blue);
+}
+
+.btn-primary:hover {
+    background-color: #fff;
+    border-color: #fff;
+    color: var(--space-bg);
+    box-shadow: 0 0 20px #fff;
+}
+
+.btn-outline-primary, .btn-outline-secondary {
+    border-width: 2px;
+    color: var(--glow-white);
+}
+
+.btn-outline-primary {
+    border-color: var(--glow-blue);
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--glow-blue);
+    box-shadow: 0 0 15px var(--glow-blue);
+}
+
+.btn-outline-secondary {
+    border-color: var(--glow-red);
+}
+
+.btn-outline-secondary:hover {
+    background-color: var(--glow-red);
+    box-shadow: 0 0 15px var(--glow-red);
+}
+
+/* Coin SVG */
+#coin-container circle {
+    filter: drop-shadow(0 0 5px var(--glow-blue));
+}
+
+#coin-container text {
+    font-family: var(--font-family);
+    text-shadow: 0 0 3px #000;
+}
